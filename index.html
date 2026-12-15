@@ -173,6 +173,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 if(w.classList.contains('num')){const k=w.dataset.k,i=w.querySelector('input'),st=+w.dataset.st,mx=w.dataset.max=='FMAX'?(FM[b.table]||FM.f36r).max:+w.dataset.max,v=E(get(b,k),+i.placeholder||0);set(b,k,+cl(Math.round((v+(+t.dataset.a)*st)/st)*st,+w.dataset.min,mx).toFixed(2));i.value=get(b,k);calc();return}
 if(w.classList.contains('stp')){const a=+t.dataset.a,o=b[w.dataset.s],k=w.dataset.k;o[k]=a?cl(Math.round(E(o[k],+w.dataset.def)+a),+w.dataset.min,+w.dataset.max):null;calc()}
 if(w.classList.contains('seg')){b[w.dataset.s][w.dataset.k]=+t.dataset.v;calc()}});
+/* autosave: calc() runs after every change and stores only once it has rendered without errors */
+const KEY='mtb-suspension-helper',DEF=JSON.stringify(D);
+function store(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}}
 let EF;const OPEN=new Set();
 function status(p,want){const d=p-want;return Math.abs(d)<2?['On target','var(--ok)']:d>0?['Too much sag · add air','var(--bad)']:['Too little sag · let air out','var(--wn)']}
 function calc(){const b=cb(),m=FM[b.table]||FM.f36r,rp=Math.round(ip(m.k,m.p,b.weight)*2)/2,f={...b.f},s={...b.s},sh=SM[s.model]||SM.fxp,
@@ -209,7 +212,7 @@ v=x=>x==null||x===''?'—':x,kv=(a)=>a.map(([k,x])=>`<div><small>${k}</small><b>
 return`<tr class="lr" onclick="OPEN.has(${j})?OPEN.delete(${j}):OPEN.add(${j});calc()"><td>${op?'⌄':'›'}</td><td>${l.date}</td><td>${l.weight}</td><td>${F.psi}</td><td>${fs.toFixed(1)}%</td><td>${S.psi}</td><td>${ss.toFixed(1)}%</td><td>${[F.notes,S.notes].filter(Boolean).join(' / ')}</td><td><button class="btn" title="Delete" onclick="event.stopPropagation();if(confirm('Delete this log entry?')){cb().log.splice(${j},1);OPEN.clear();calc()}">✕</button></td></tr>`+
 (op?`<tr class="lx"><td colspan="9"><div class="lxg"><div><h5>Fork · ${v((FM[l.table]||{}).n)}</h5><div class="kv">${kv([['Tokens',F.tokens],['Damper',F.damp||'auto'],['Travel',F.travel+' mm'],['Gap',F.gap+' mm'],['Method',F.mode],['Pressure',F.psi+' psi'],['Reading',F.meas+' mm'],['Sag',fs.toFixed(1)+'%'],['Target',F.want+'%'],['LSC',F.lsc],['HSC',F.hsc],['LSR',F.reb],['HSR',F.hsr],['Lever',F.lev==null?null:(F.damp||FD[l.table])=='gripr'?F.lev+({0:' · Open',4:' · Medium',8:' · Firm'}[F.lev]||''):(['Open','Medium','Firm'][F.lev]??F.lev)],['Feel',fe(F.feel)],['Notes',F.notes]])}</div></div>
 <div><h5>Shock · ${v((SM[S.model]||{}).n)}</h5><div class="kv">${kv([['Spacer',S.tokens===''||S.tokens==null?null:S.tokens+((SM[S.model]||{}).fox?' in³':' tokens')],['Tune',S.tune],['Stroke',S.travel+' mm'],['Pressure',S.psi+' psi'],['Measured',S.meas+' mm'],['Sag',ss.toFixed(1)+'%'],['Target',S.want+'%'],['LSC',S.lsc],['HSC',S.hsc],['LSR',S.reb],['HSR',S.hsr],['Lever',((SM[S.model]||{}).lev||[])[S.lev]??S.lev],['Feel',fe(S.feel)],['Notes',S.notes]])}</div></div></div>
-<button class="btn" onclick="if(confirm('Load this setup into the form?')){const e=cb().log[${j}];Object.assign(cb().f,JSON.parse(JSON.stringify(e.f)));Object.assign(cb().s,JSON.parse(JSON.stringify(e.s)));if(e.table)cb().table=e.table;cb().weight=e.weight;render()}">Load this setup</button></td></tr>`:'')}).join('')}
+<button class="btn" onclick="if(confirm('Load this setup into the form?')){const e=cb().log[${j}];Object.assign(cb().f,JSON.parse(JSON.stringify(e.f)));Object.assign(cb().s,JSON.parse(JSON.stringify(e.s)));if(e.table)cb().table=e.table;cb().weight=e.weight;render()}">Load this setup</button></td></tr>`:'')}).join('');store()}
 $('fm').innerHTML=Object.entries(FM).map(([k,v])=>`<option value=${k}>${v.n}</option>`).join('');$('smd').innerHTML=Object.entries(SM).map(([k,v])=>`<option value=${k}>${v.n}</option>`).join('');
 document.querySelectorAll('.feel').forEach(e=>e.innerHTML=FEEL.map(([v,t])=>`<option value="${v}">${t}</option>`).join(''));
 
@@ -223,5 +226,5 @@ $('del').onclick=()=>{if(D.bikes.length>1&&confirm('Delete '+cb().name+'?')){D.b
 $('log').onclick=()=>{const b=cb();b.log.unshift(JSON.parse(JSON.stringify({date:b.date,weight:b.weight,table:b.table,f:EF.f,s:EF.s})));calc()};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='suspension-setup.json';a.click()};
 $('file').onchange=e=>{const r=new FileReader();r.onload=()=>{try{D=JSON.parse(r.result);D.cur=0;render()}catch{alert('Invalid file')}};r.readAsText(e.target.files[0]);e.target.value=''};
-render();
+try{const v=localStorage.getItem(KEY);if(v)D=JSON.parse(v);render()}catch{D=JSON.parse(DEF);render()}
 </script></body></html>

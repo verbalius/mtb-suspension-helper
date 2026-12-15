@@ -11,6 +11,7 @@ Pure HTML/CSS/JS, no build step, works offline.
 - Fox and RockShox shocks with factory click ranges for LSC / HSC / LSR / HSR and lever positions
 - Pixel-art sag gauges, step-by-step measuring and equalizing guide
 - Multiple bikes, ride-feel tips, setup log with full details
-- Save / load everything as a JSON file
+- Settings and log are remembered in your browser between visits
+- Save / load everything as a JSON file (backup, or moving to another device)
 
 Charts are starting points from manufacturer manuals; always check your own fork/shock manual.
