@@ -18,6 +18,9 @@ h3{font-size:22px;letter-spacing:-.02em;margin:26px 4px 10px}h4{font-size:12px;f
 .r input,.r select{flex:0 1 180px;width:100%}.r em{font-style:normal;color:var(--mu);width:28px}
 input::placeholder{color:var(--mu)}input:focus{color:var(--ac)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+/* two columns: blocks share rows, so fork and shock cards line up (12 = blocks in the fork column) */
+@media(min-width:732px){.cols{gap:0 20px}.cols>section{display:grid;grid-row:span 12;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}.cols h3{margin-bottom:0}
+.cols>section>.grp{display:flex;flex-direction:column}.cols>section>.grp>*{flex:1 0 auto}#sd,#fd{align-self:start}#sdh{grid-row:10}#sd{grid-row:11}#sdn{grid-row:12}}
 .hero{display:flex;align-items:center;gap:8px;padding:14px 16px}.hero>div:last-child{flex:1;max-width:300px;margin-left:auto}.hero svg{width:100%;display:block}
 .big{font-size:40px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--mu);font-weight:500;display:block;letter-spacing:0}
 .pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
@@ -97,7 +100,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:8px 10p
 <div class="r"><span>Measured<small>seal → O‑ring</small></span><div class="stp num" data-k="s.meas" data-st="0.5" data-min="0" data-max="100"><button data-a="-1">−</button><input data-k="s.meas" type="number" step="0.5"><button data-a="1">+</button></div><em>mm</em></div>
 <div class="r"><span>Target sag</span><div class="stp num" data-k="s.want" data-st="1" data-min="10" data-max="45"><button data-a="-1">−</button><input data-k="s.want" type="number" step="1"><button data-a="1">+</button></div><em>%</em></div></div>
 <div class="out" id="so"></div>
-<h4>Damping</h4><div class="grp" id="sd"></div><p class="hint" id="sdn"></p>
+<h4 id="sdh">Damping</h4><div class="grp" id="sd"></div><p class="hint" id="sdn"></p>
 </section></div>
 
 <h3>After the ride</h3>
